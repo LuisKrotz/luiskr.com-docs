@@ -159,7 +159,7 @@ describe('ViewDocs — docs portal', () => {
         'architecture',
         'sassdoc',
         'app',
-        'sub',
+        'Sub',
       ])
     )
 
@@ -170,7 +170,7 @@ describe('ViewDocs — docs portal', () => {
 
     // Deep dirs sit one heading level under their parent (h5 → h6);
     // files are anchors under the preceding dir heading, not headings.
-    const subHead = heads.find((hEl) => hEl.textContent === 'sub')
+    const subHead = heads.find((hEl) => hEl.textContent === 'Sub')
 
     expect(subHead.tagName).toBe('H6')
 
