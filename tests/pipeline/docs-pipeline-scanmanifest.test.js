@@ -31,6 +31,8 @@ beforeAll(() => {
   fs.writeFileSync(path.join(tmpRoot, 'shared', 'src', 'main.ts'), 'export const x = 1\n')
   fs.writeFileSync(path.join(tmpRoot, 'shared', 'src', 'database.json'), '{"secret":true}')
   fs.writeFileSync(path.join(tmpRoot, 'shared', 'src', 'tiny.png'), Buffer.alloc(16, 7))
+  fs.writeFileSync(path.join(tmpRoot, 'shared', 'src', 'engine.wasm'), Buffer.alloc(16, 0))
+  fs.writeFileSync(path.join(tmpRoot, 'shared', 'src', 'model.onnx'), Buffer.alloc(16, 0))
   fs.writeFileSync(
     path.join(tmpRoot, 'shared', 'src', 'big.png'),
     Buffer.alloc(MEDIA_INLINE_LIMIT + 8, 7)
@@ -86,10 +88,13 @@ describe('scanManifest', () => {
     expect(fs.existsSync(resolveFileId(tmpRoot, file.id))).toBe(true)
   })
 
-  test('database.json is never listed', () => {
+  test('database.json and unreadable binary payloads are never listed', () => {
     const src = scanManifest(tmpRoot).roots.find((r) => r.root === 'src')
+    const names = src.children.map((n) => n.name)
 
-    expect(src.children.map((n) => n.name)).not.toContain('database.json')
+    expect(names).not.toContain('database.json')
+    expect(names).not.toContain('engine.wasm')
+    expect(names).not.toContain('model.onnx')
   })
 
   test('media over the inline cap is listed but flagged unembedded', () => {
