@@ -17,6 +17,8 @@ beforeAll(() => {
   fs.mkdirSync(path.join(tmpRoot, 'shared', 'docs', 'guides'), { recursive: true })
   fs.writeFileSync(path.join(tmpRoot, 'shared', 'docs', 'README.md'), '# Title\n\nbody')
   fs.writeFileSync(path.join(tmpRoot, 'shared', 'docs', 'guides', 'setup.md'), '## Setup\n')
+  fs.mkdirSync(path.join(tmpRoot, 'shared', 'docs', 'MixedCase'), { recursive: true })
+  fs.writeFileSync(path.join(tmpRoot, 'shared', 'docs', 'MixedCase', 'CaseFile.md'), 'case\n')
   fs.writeFileSync(path.join(tmpRoot, 'shared', 'docs', '.hidden.md'), 'hidden')
   fs.mkdirSync(path.join(tmpRoot, 'shared', 'docs', 'node_modules', 'pkg'), { recursive: true })
   fs.writeFileSync(path.join(tmpRoot, 'shared', 'docs', 'node_modules', 'pkg', 'x.js'), 'x')
@@ -69,6 +71,16 @@ describe('scanManifest', () => {
     expect(docs.children.map((n) => n.name)).not.toContain('node_modules')
     expect(docs.children.map((n) => n.name)).not.toContain('empty-dir')
     expect(docs.children.map((n) => n.name)).not.toContain('.hidden.md')
+  })
+
+  test('public paths lowercase directory segments without rewriting file ids', () => {
+    const docs = scanManifest(tmpRoot).roots.find((r) => r.root === 'docs')
+    const dir = docs.children.find((n) => n.name === 'MixedCase')
+    const file = dir.children[0]
+
+    expect(dir.path).toBe('docs/mixedcase')
+    expect(file.path).toBe('docs/mixedcase/CaseFile.md')
+    expect(file.id).toBe('docs:MixedCase/CaseFile.md')
   })
 
   test('database.json is never listed', () => {
