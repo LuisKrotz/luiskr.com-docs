@@ -6,7 +6,7 @@ import { describe, test, expect, beforeAll, afterAll } from '@jest/globals'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { scanManifest, MEDIA_INLINE_LIMIT } from '@build/docs/scan.mjs'
+import { scanManifest, resolveFileId, MEDIA_INLINE_LIMIT } from '@build/docs/scan.mjs'
 
 let tmpRoot
 
@@ -73,14 +73,15 @@ describe('scanManifest', () => {
     expect(docs.children.map((n) => n.name)).not.toContain('.hidden.md')
   })
 
-  test('public paths lowercase directory segments without rewriting file ids', () => {
+  test('public paths and payload ids lowercase directory segments', () => {
     const docs = scanManifest(tmpRoot).roots.find((r) => r.root === 'docs')
     const dir = docs.children.find((n) => n.name === 'MixedCase')
     const file = dir.children[0]
 
     expect(dir.path).toBe('docs/mixedcase')
     expect(file.path).toBe('docs/mixedcase/CaseFile.md')
-    expect(file.id).toBe('docs:MixedCase/CaseFile.md')
+    expect(file.id).toBe('docs:mixedcase/CaseFile.md')
+    expect(fs.existsSync(resolveFileId(tmpRoot, file.id))).toBe(true)
   })
 
   test('database.json is never listed', () => {
