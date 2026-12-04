@@ -1,0 +1,552 @@
+{
+  "/about/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 83,
+    "style_focus_visible": 68,
+    "input_label_visible": 63,
+    "text_block_heading": 2,
+    "text_contrast_sufficient": 14
+  },
+  "/animations/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 51,
+    "style_focus_visible": 6,
+    "input_label_visible": 4,
+    "heading_content_exists": 3,
+    "text_sensory_misuse": 20,
+    "text_block_heading": 4
+  },
+  "/contact/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 83,
+    "style_focus_visible": 68,
+    "input_label_visible": 63,
+    "text_block_heading": 2,
+    "text_contrast_sufficient": 14
+  },
+  "/docs/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 49,
+    "style_focus_visible": 6,
+    "input_label_visible": 4,
+    "aria_keyboard_handler_exists": 1,
+    "text_contrast_sufficient": 7
+  },
+  "/docs/cms/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 43,
+    "style_focus_visible": 6,
+    "input_label_visible": 4,
+    "aria_keyboard_handler_exists": 1,
+    "text_contrast_sufficient": 7
+  },
+  "/docs/cms/about/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 29,
+    "style_focus_visible": 6,
+    "input_label_visible": 4,
+    "aria_keyboard_handler_exists": 1,
+    "text_contrast_sufficient": 7
+  },
+  "/docs/cms/about/CmsAboutEditor.tsx/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 25,
+    "style_focus_visible": 7,
+    "input_label_visible": 4,
+    "aria_keyboard_handler_exists": 1,
+    "text_contrast_sufficient": 7
+  },
+  "/docs/cms/about/data.ts/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 25,
+    "style_focus_visible": 7,
+    "input_label_visible": 4,
+    "aria_keyboard_handler_exists": 1,
+    "text_contrast_sufficient": 7
+  },
+  "/docs/core/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 47,
+    "style_focus_visible": 6,
+    "input_label_visible": 4,
+    "aria_keyboard_handler_exists": 1,
+    "text_contrast_sufficient": 7
+  },
+  "/docs/coverage-app/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 28,
+    "style_focus_visible": 7,
+    "input_label_visible": 5,
+    "aria_keyboard_handler_exists": 1,
+    "text_contrast_sufficient": 7
+  },
+  "/docs/coverage-cms/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 41,
+    "style_focus_visible": 7,
+    "input_label_visible": 5,
+    "aria_keyboard_handler_exists": 1,
+    "text_contrast_sufficient": 7
+  },
+  "/docs/coverage-core/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 81,
+    "style_focus_visible": 7,
+    "input_label_visible": 5,
+    "aria_keyboard_handler_exists": 1,
+    "text_contrast_sufficient": 7
+  },
+  "/docs/coverage-docs/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 36,
+    "style_focus_visible": 7,
+    "input_label_visible": 5,
+    "aria_keyboard_handler_exists": 1,
+    "text_contrast_sufficient": 7
+  },
+  "/docs/coverage-earth/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 32,
+    "style_focus_visible": 7,
+    "input_label_visible": 5,
+    "aria_keyboard_handler_exists": 1,
+    "text_contrast_sufficient": 7
+  },
+  "/docs/coverage-starfield/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 34,
+    "style_focus_visible": 7,
+    "input_label_visible": 5,
+    "aria_keyboard_handler_exists": 1,
+    "text_contrast_sufficient": 7
+  },
+  "/docs/coverage-website/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 60,
+    "style_focus_visible": 7,
+    "input_label_visible": 5,
+    "aria_keyboard_handler_exists": 1,
+    "text_contrast_sufficient": 7
+  },
+  "/docs/desktop/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 31,
+    "style_focus_visible": 6,
+    "input_label_visible": 4,
+    "aria_keyboard_handler_exists": 1,
+    "text_contrast_sufficient": 7
+  },
+  "/docs/docs/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 32,
+    "style_focus_visible": 6,
+    "input_label_visible": 4,
+    "aria_keyboard_handler_exists": 1,
+    "text_contrast_sufficient": 7
+  },
+  "/docs/docs-exp/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 42,
+    "style_focus_visible": 6,
+    "input_label_visible": 4,
+    "aria_keyboard_handler_exists": 1,
+    "text_contrast_sufficient": 7
+  },
+  "/docs/earth/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 36,
+    "style_focus_visible": 6,
+    "input_label_visible": 4,
+    "aria_keyboard_handler_exists": 1,
+    "text_contrast_sufficient": 7
+  },
+  "/docs/local-modules/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 25,
+    "style_focus_visible": 6,
+    "input_label_visible": 4,
+    "aria_keyboard_handler_exists": 1,
+    "text_contrast_sufficient": 7
+  },
+  "/docs/reports/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 29,
+    "style_focus_visible": 6,
+    "input_label_visible": 4,
+    "aria_keyboard_handler_exists": 1,
+    "text_contrast_sufficient": 7
+  },
+  "/docs/shared/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 30,
+    "style_focus_visible": 6,
+    "input_label_visible": 4,
+    "aria_keyboard_handler_exists": 1,
+    "text_contrast_sufficient": 7
+  },
+  "/docs/src/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 28,
+    "style_focus_visible": 6,
+    "input_label_visible": 4,
+    "aria_keyboard_handler_exists": 1,
+    "text_contrast_sufficient": 7
+  },
+  "/docs/starfield/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 36,
+    "style_focus_visible": 6,
+    "input_label_visible": 4,
+    "aria_keyboard_handler_exists": 1,
+    "text_contrast_sufficient": 7
+  },
+  "/docs/website/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 35,
+    "style_focus_visible": 6,
+    "input_label_visible": 4,
+    "aria_keyboard_handler_exists": 1,
+    "text_contrast_sufficient": 7
+  },
+  "/earth-playground/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 18,
+    "style_focus_visible": 17,
+    "input_label_visible": 4,
+    "text_contrast_sufficient": 36,
+    "widget_tabbable_exists": 22,
+    "input_checkboxes_grouped": 5
+  },
+  "/gdpr/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 19,
+    "style_focus_visible": 6,
+    "input_label_visible": 4,
+    "text_sensory_misuse": 11
+  },
+  "/license/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 18,
+    "style_focus_visible": 6,
+    "input_label_visible": 4,
+    "text_sensory_misuse": 9,
+    "text_quoted_correctly": 3
+  },
+  "/portfolio/aboutmarco/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 41,
+    "style_focus_visible": 24,
+    "input_label_visible": 4,
+    "heading_content_exists": 1,
+    "application_content_accessible": 3,
+    "element_attribute_deprecated": 23,
+    "text_contrast_sufficient": 20,
+    "text_sensory_misuse": 1
+  },
+  "/portfolio/aboutmarco/aboutmarco-com-admiretheweb/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "heading_content_exists": 1,
+    "application_content_accessible": 3,
+    "element_attribute_deprecated": 33,
+    "text_contrast_sufficient": 20,
+    "element_tabbable_unobscured": 35,
+    "style_focus_visible": 22,
+    "text_sensory_misuse": 1,
+    "input_label_visible": 1
+  },
+  "/portfolio/aboutmarco/aboutmarco-com-archive/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "heading_content_exists": 1,
+    "application_content_accessible": 3,
+    "element_attribute_deprecated": 33,
+    "text_contrast_sufficient": 20,
+    "element_tabbable_unobscured": 35,
+    "style_focus_visible": 22,
+    "text_sensory_misuse": 1,
+    "input_label_visible": 1
+  },
+  "/portfolio/aboutmarco/aboutmarco-com-brazilian-leather/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "heading_content_exists": 1,
+    "application_content_accessible": 3,
+    "element_attribute_deprecated": 33,
+    "text_contrast_sufficient": 20,
+    "element_tabbable_unobscured": 34,
+    "style_focus_visible": 22,
+    "text_sensory_misuse": 1,
+    "input_label_visible": 1
+  },
+  "/portfolio/brazilian-leather/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 84,
+    "style_focus_visible": 74,
+    "input_label_visible": 4,
+    "heading_content_exists": 1,
+    "application_content_accessible": 27,
+    "element_attribute_deprecated": 59,
+    "text_contrast_sufficient": 76
+  },
+  "/portfolio/cecerele/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 46,
+    "style_focus_visible": 28,
+    "input_label_visible": 4,
+    "heading_content_exists": 1,
+    "application_content_accessible": 1,
+    "element_attribute_deprecated": 29
+  },
+  "/portfolio/cicb/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 85,
+    "style_focus_visible": 74,
+    "input_label_visible": 4,
+    "heading_content_exists": 1,
+    "application_content_accessible": 27,
+    "element_attribute_deprecated": 35,
+    "text_contrast_sufficient": 15
+  },
+  "/portfolio/clinica-de-desenvolvimento-nathalia-bond/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 84,
+    "style_focus_visible": 94,
+    "input_label_visible": 4,
+    "heading_content_exists": 1,
+    "application_content_accessible": 7,
+    "element_attribute_deprecated": 84
+  },
+  "/portfolio/coza/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 41,
+    "style_focus_visible": 22,
+    "input_label_visible": 4,
+    "heading_content_exists": 1,
+    "application_content_accessible": 5,
+    "element_attribute_deprecated": 14,
+    "text_contrast_sufficient": 16
+  },
+  "/portfolio/dell-design-system/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 168,
+    "style_focus_visible": 193,
+    "input_label_visible": 4,
+    "heading_content_exists": 1,
+    "application_content_accessible": 1,
+    "element_attribute_deprecated": 213,
+    "text_contrast_sufficient": 46,
+    "text_sensory_misuse": 2
+  },
+  "/portfolio/genesysinf-sageweb/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 44,
+    "style_focus_visible": 32,
+    "input_label_visible": 4,
+    "heading_content_exists": 1,
+    "element_attribute_deprecated": 29
+  },
+  "/portfolio/melissa/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 145,
+    "style_focus_visible": 134,
+    "input_label_visible": 4,
+    "heading_content_exists": 1,
+    "application_content_accessible": 92,
+    "element_attribute_deprecated": 35
+  },
+  "/portfolio/metcha/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 175,
+    "style_focus_visible": 245,
+    "input_label_visible": 4,
+    "heading_content_exists": 1,
+    "application_content_accessible": 46,
+    "text_contrast_sufficient": 41,
+    "text_sensory_misuse": 1,
+    "element_attribute_deprecated": 183
+  },
+  "/portfolio/mini-melissa/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 58,
+    "style_focus_visible": 36,
+    "input_label_visible": 4,
+    "heading_content_exists": 1,
+    "application_content_accessible": 25,
+    "element_attribute_deprecated": 14,
+    "text_contrast_sufficient": 10
+  },
+  "/portfolio/minimelissa/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 23,
+    "style_focus_visible": 6,
+    "input_label_visible": 4,
+    "heading_content_exists": 1,
+    "application_content_accessible": 1,
+    "element_attribute_deprecated": 9
+  },
+  "/portfolio/mor/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 41,
+    "style_focus_visible": 21,
+    "input_label_visible": 4,
+    "heading_content_exists": 1,
+    "application_content_accessible": 7,
+    "element_attribute_deprecated": 9,
+    "text_contrast_sufficient": 11
+  },
+  "/portfolio/nathalia-bond/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 85,
+    "style_focus_visible": 94,
+    "input_label_visible": 4,
+    "heading_content_exists": 1,
+    "application_content_accessible": 7,
+    "element_attribute_deprecated": 84
+  },
+  "/portfolio/sage/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 45,
+    "style_focus_visible": 32,
+    "input_label_visible": 4,
+    "heading_content_exists": 1,
+    "element_attribute_deprecated": 29
+  },
+  "/portfolio/transa/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 88,
+    "style_focus_visible": 111,
+    "input_label_visible": 4,
+    "heading_content_exists": 1,
+    "application_content_accessible": 26,
+    "element_attribute_deprecated": 63
+  },
+  "/portfolio/vibra/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 37,
+    "style_focus_visible": 16,
+    "input_label_visible": 4,
+    "heading_content_exists": 1,
+    "application_content_accessible": 3,
+    "element_attribute_deprecated": 8
+  },
+  "/privacy-policy/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 25,
+    "style_focus_visible": 6,
+    "input_label_visible": 4,
+    "text_quoted_correctly": 1,
+    "text_sensory_misuse": 1
+  },
+  "/search/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 20,
+    "style_focus_visible": 6,
+    "input_label_visible": 5,
+    "aria_keyboard_handler_exists": 1
+  },
+  "/sitemap/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 447,
+    "style_focus_visible": 8,
+    "input_label_visible": 4
+  },
+  "/space-playground/": {
+    "html_skipnav_exists": 1,
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 18,
+    "style_focus_visible": 17,
+    "input_label_visible": 4,
+    "text_contrast_sufficient": 36,
+    "widget_tabbable_exists": 22,
+    "input_checkboxes_grouped": 5
+  },
+  "/star-field-experiment/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 3,
+    "element_tabbable_unobscured": 12,
+    "style_focus_visible": 15,
+    "input_label_visible": 4
+  },
+  "/star-field-experiment/47-tucanae/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 3,
+    "element_tabbable_unobscured": 13,
+    "style_focus_visible": 16,
+    "input_label_visible": 4,
+    "text_sensory_misuse": 2
+  },
+  "/star-field-experiment/51-pegasi/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 3,
+    "element_tabbable_unobscured": 13,
+    "style_focus_visible": 16,
+    "input_label_visible": 4
+  },
+  "/star-field-experiment/51-pegasi-b/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 3,
+    "element_tabbable_unobscured": 13,
+    "style_focus_visible": 16,
+    "input_label_visible": 4
+  },
+  "/terms-of-use/": {
+    "style_color_misuse": 1,
+    "element_tabbable_visible": 2,
+    "element_tabbable_unobscured": 64,
+    "style_focus_visible": 6,
+    "input_label_visible": 4,
+    "text_sensory_misuse": 11,
+    "text_quoted_correctly": 1
+  }
+}
