@@ -261,8 +261,21 @@ export const fileIdRoot = (id: string): string =>
   id.includes(CHAR_STRINGS.COLON) ? id.slice(0, id.indexOf(CHAR_STRINGS.COLON)) : CHAR_STRINGS.EMPTY
 
 /**
+ * Whether one manifest node occupies a canonical public route segment.
+ * Directory names are case-folded because scanManifest canonicalizes every
+ * directory segment; file names stay case-sensitive because their canonical
+ * public spelling intentionally preserves the source file's casing.
+ * @param node Candidate manifest node.
+ * @param seg  One URL route segment.
+ * @returns True when the node is the public segment target.
+ */
+const matchesPublicSegment = (node: DocsNode, seg: string): boolean =>
+  node.type === 'dir' ? node.name.toLowerCase() === seg : node.name === seg
+
+/**
  * Resolves a docs sub-path ('docs/a/b.md' or bare 'a/b' against roots) to
- * the manifest node. Case-sensitive — the tree mirrors the real fs layout.
+ * the manifest node. Directory segments use the canonical lowercase public
+ * route form while file names keep their publishable case.
  * @param docsPath Route param from /docs/<path>.
  * @returns The node, or null when the path doesn't resolve.
  */
@@ -296,7 +309,7 @@ export const resolveDocsPath = (docsPath: string): DocsNode | null => {
   let cur: DocsNode | null = null
 
   for (const seg of rest) {
-    const next = nodes.find((n) => n.name === seg) || null
+    const next = nodes.find((n) => matchesPublicSegment(n, seg)) || null
 
     if (!next) return null
 

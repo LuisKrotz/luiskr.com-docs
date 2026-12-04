@@ -48,26 +48,34 @@ describe('docs manifest resolution', () => {
     expect(node?.path).toBe('docs/architecture')
   })
 
-  test('case-merged subtrees hydrate their real rel path and id', () => {
-    // 'App/' was merged under 'app/' — the wire carries an explicit rel
-    // override so path and fetch id keep the real casing.
+  test('case-merged subtrees hydrate canonical public paths and ids', () => {
+    // 'App/' was merged under the canonical lowercase 'app/' route; payload
+    // ids use the same public casing that the emitted JSON files use.
     const file = resolveDocsPath('src/app/x.ts')
 
     expect(file?.type).toBe('file')
-    expect(file?.path).toBe('src/App/x.ts')
-    expect(file?.id).toBe('src:App/x.ts')
+    expect(file?.path).toBe('src/app/x.ts')
+    expect(file?.id).toBe('src:app/x.ts')
 
     const dir = resolveDocsPath('src/app/sub')
 
     expect(dir?.type).toBe('dir')
-    expect(dir?.path).toBe('src/App/sub')
+    expect(dir?.path).toBe('src/app/sub')
 
-    // Children under an overridden dir derive from the real parent rel —
-    // they carry no override of their own.
+    // Children under the mixed-case 'Sub' dir derive from its canonical
+    // lowercase parent rel — they carry no override of their own.
     const nested = resolveDocsPath('src/app/sub/y.ts')
 
-    expect(nested?.path).toBe('src/App/sub/y.ts')
-    expect(nested?.id).toBe('src:App/sub/y.ts')
+    expect(nested?.path).toBe('src/app/sub/y.ts')
+    expect(nested?.id).toBe('src:app/sub/y.ts')
+  })
+
+  test('canonical lowercase directory segments resolve mixed-case folders', () => {
+    const nested = resolveDocsPath('src/app/sub/y.ts')
+
+    expect(nested?.type).toBe('file')
+    expect(nested?.id).toBe('src:app/sub/y.ts')
+    expect(resolveDocsPath('src/App/sub/y.ts')).toBe(null)
   })
 
   test('unknown segments resolve to null', () => {

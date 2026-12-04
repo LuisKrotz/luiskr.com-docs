@@ -107,7 +107,7 @@ describe('encodeManifest', () => {
     expect(mtimeMs).toBe(Date.parse('2024-06-01T12:00:00.000Z'))
   })
 
-  test('case-merged nodes carry their real rel as a trailing override', () => {
+  test('case-merged mixed-case dirs carry their canonical rel as a trailing override', () => {
     const merged = {
       generated: FIXTURE.generated,
       roots: [
@@ -124,8 +124,8 @@ describe('encodeManifest', () => {
                 {
                   type: 'file',
                   name: 'x.ts',
-                  path: 'src/App/x.ts',
-                  id: 'src:App/x.ts',
+                  path: 'src/app/x.ts',
+                  id: 'src:app/x.ts',
                   format: 'code',
                   size: 1,
                   mtime: '2024-06-01T12:00:00.000Z',
@@ -133,14 +133,14 @@ describe('encodeManifest', () => {
                 },
                 {
                   type: 'dir',
-                  name: 'sub',
-                  path: 'src/App/sub',
+                  name: 'Sub',
+                  path: 'src/app/sub',
                   children: [
                     {
                       type: 'file',
                       name: 'y.ts',
-                      path: 'src/App/sub/y.ts',
-                      id: 'src:App/sub/y.ts',
+                      path: 'src/app/sub/y.ts',
+                      id: 'src:app/sub/y.ts',
                       format: 'code',
                       size: 1,
                       mtime: '2024-06-01T12:00:00.000Z',
@@ -163,11 +163,12 @@ describe('encodeManifest', () => {
     expect(children[0].length).toBe(2)
     expect(wire.strings[appIdx]).toBe('app')
 
-    // The file and dir inside carry their real 'App/…' rel as element 2.
-    expect(wire.strings[appKids[0][2]]).toBe('App/x.ts')
-    expect(wire.strings[appKids[1][2]]).toBe('App/sub')
+    // Canonical descendants derive positionally; only the mixed-case 'Sub'
+    // directory needs its lowercase public rel as element 2.
+    expect(appKids[0].length).toBe(2)
+    expect(wire.strings[appKids[1][2]]).toBe('app/sub')
 
-    // The grandchild derives from its parent's real rel — no override.
+    // The grandchild derives from its parent's canonical rel — no override.
     expect(appKids[1][1][0].length).toBe(2)
   })
 })

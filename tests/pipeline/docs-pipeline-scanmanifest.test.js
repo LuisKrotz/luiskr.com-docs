@@ -66,8 +66,10 @@ describe('scanManifest', () => {
   test('dirs sort before files; hidden + skip-dirs excluded; empty dirs dropped', () => {
     const docs = scanManifest(tmpRoot).roots.find((r) => r.root === 'docs')
 
-    expect(docs.children[0].type).toBe('dir')
-    expect(docs.children[0].name).toBe('guides')
+    expect(docs.children.slice(0, 2).map((n) => n.type)).toEqual(['dir', 'dir'])
+    expect(docs.children.map((n) => n.name)).toEqual(
+      expect.arrayContaining(['guides', 'MixedCase'])
+    )
     expect(docs.children.map((n) => n.name)).not.toContain('node_modules')
     expect(docs.children.map((n) => n.name)).not.toContain('empty-dir')
     expect(docs.children.map((n) => n.name)).not.toContain('.hidden.md')
