@@ -6,7 +6,7 @@ import { describe, test, expect, beforeAll, afterAll } from '@jest/globals'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { scanManifest, MEDIA_INLINE_LIMIT } from '@build/docs/scan.mjs'
+import { scanManifest, resolveFileId, MEDIA_INLINE_LIMIT } from '@build/docs/scan.mjs'
 
 let tmpRoot
 
@@ -17,6 +17,8 @@ beforeAll(() => {
   fs.mkdirSync(path.join(tmpRoot, 'shared', 'docs', 'guides'), { recursive: true })
   fs.writeFileSync(path.join(tmpRoot, 'shared', 'docs', 'README.md'), '# Title\n\nbody')
   fs.writeFileSync(path.join(tmpRoot, 'shared', 'docs', 'guides', 'setup.md'), '## Setup\n')
+  fs.mkdirSync(path.join(tmpRoot, 'shared', 'docs', 'MixedCase'), { recursive: true })
+  fs.writeFileSync(path.join(tmpRoot, 'shared', 'docs', 'MixedCase', 'CaseFile.md'), 'case\n')
   fs.writeFileSync(path.join(tmpRoot, 'shared', 'docs', '.hidden.md'), 'hidden')
   fs.mkdirSync(path.join(tmpRoot, 'shared', 'docs', 'node_modules', 'pkg'), { recursive: true })
   fs.writeFileSync(path.join(tmpRoot, 'shared', 'docs', 'node_modules', 'pkg', 'x.js'), 'x')
@@ -29,6 +31,8 @@ beforeAll(() => {
   fs.writeFileSync(path.join(tmpRoot, 'shared', 'src', 'main.ts'), 'export const x = 1\n')
   fs.writeFileSync(path.join(tmpRoot, 'shared', 'src', 'database.json'), '{"secret":true}')
   fs.writeFileSync(path.join(tmpRoot, 'shared', 'src', 'tiny.png'), Buffer.alloc(16, 7))
+  fs.writeFileSync(path.join(tmpRoot, 'shared', 'src', 'engine.wasm'), Buffer.alloc(16, 0))
+  fs.writeFileSync(path.join(tmpRoot, 'shared', 'src', 'model.onnx'), Buffer.alloc(16, 0))
   fs.writeFileSync(
     path.join(tmpRoot, 'shared', 'src', 'big.png'),
     Buffer.alloc(MEDIA_INLINE_LIMIT + 8, 7)
@@ -64,17 +68,33 @@ describe('scanManifest', () => {
   test('dirs sort before files; hidden + skip-dirs excluded; empty dirs dropped', () => {
     const docs = scanManifest(tmpRoot).roots.find((r) => r.root === 'docs')
 
-    expect(docs.children[0].type).toBe('dir')
-    expect(docs.children[0].name).toBe('guides')
+    expect(docs.children.slice(0, 2).map((n) => n.type)).toEqual(['dir', 'dir'])
+    expect(docs.children.map((n) => n.name)).toEqual(
+      expect.arrayContaining(['guides', 'MixedCase'])
+    )
     expect(docs.children.map((n) => n.name)).not.toContain('node_modules')
     expect(docs.children.map((n) => n.name)).not.toContain('empty-dir')
     expect(docs.children.map((n) => n.name)).not.toContain('.hidden.md')
   })
 
-  test('database.json is never listed', () => {
-    const src = scanManifest(tmpRoot).roots.find((r) => r.root === 'src')
+  test('public paths and payload ids lowercase directory segments', () => {
+    const docs = scanManifest(tmpRoot).roots.find((r) => r.root === 'docs')
+    const dir = docs.children.find((n) => n.name === 'MixedCase')
+    const file = dir.children[0]
 
-    expect(src.children.map((n) => n.name)).not.toContain('database.json')
+    expect(dir.path).toBe('docs/mixedcase')
+    expect(file.path).toBe('docs/mixedcase/CaseFile.md')
+    expect(file.id).toBe('docs:mixedcase/CaseFile.md')
+    expect(fs.existsSync(resolveFileId(tmpRoot, file.id))).toBe(true)
+  })
+
+  test('database.json and unreadable binary payloads are never listed', () => {
+    const src = scanManifest(tmpRoot).roots.find((r) => r.root === 'src')
+    const names = src.children.map((n) => n.name)
+
+    expect(names).not.toContain('database.json')
+    expect(names).not.toContain('engine.wasm')
+    expect(names).not.toContain('model.onnx')
   })
 
   test('media over the inline cap is listed but flagged unembedded', () => {
