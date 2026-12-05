@@ -707,8 +707,11 @@ export class ViewDocs extends BaseComponent {
    * @param docsPath Manifest-relative docs path.
    */
   private _applyPath(docsPath: string): void {
-    this.docsPath = docsPath
     this.node = resolveDocsPath(docsPath)
+
+    const publicPath = this.node?.path || docsPath
+
+    this.docsPath = publicPath
 
     setRobotsMeta(Boolean(docsPath && !this.node))
 
@@ -716,14 +719,14 @@ export class ViewDocs extends BaseComponent {
 
     document.title = docsTitleFor(pageName)
 
-    const description = docsDescriptionFor(docsPath, pageName)
+    const description = docsDescriptionFor(publicPath, pageName)
 
     setMetaDescription(description)
 
-    updateJsonLd(generateDocsSchema(docsPath, this.node, description))
+    updateJsonLd(generateDocsSchema(publicPath, this.node, description))
 
     // Auto-expand ancestor dirs so the tree lands open on the current path.
-    const segments = docsPath.split(CHAR_STRINGS.SLASH).filter(Boolean)
+    const segments = publicPath.split(CHAR_STRINGS.SLASH).filter(Boolean)
 
     segments.slice(0, -1).forEach((_seg, i) => {
       this._openDirs.add(segments.slice(0, i + 1).join(CHAR_STRINGS.SLASH))
@@ -731,7 +734,7 @@ export class ViewDocs extends BaseComponent {
 
     // Section rows are not path ancestors — a routed member ('src/x',
     // 'docs/sassdoc') still needs its group row open to stay visible.
-    const groupPath = docsGroupParent(docsPath)
+    const groupPath = docsGroupParent(publicPath)
 
     if (groupPath) this._openDirs.add(groupPath)
 
@@ -748,7 +751,7 @@ export class ViewDocs extends BaseComponent {
       )
 
       if (index) {
-        this.navigateDocs(`${docsPath}${CHAR_STRINGS.SLASH}${index.name}`)
+        this.navigateDocs(`${publicPath}${CHAR_STRINGS.SLASH}${index.name}`)
 
         return
       }

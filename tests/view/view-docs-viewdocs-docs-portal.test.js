@@ -117,6 +117,19 @@ describe('ViewDocs — docs portal', () => {
     expect(view.shadowRoot.querySelector(COMPONENT_TAGS.LEGAL_FOOTER)).toBeTruthy()
   })
 
+  test('mixed-case source directory routes resolve to their canonical public path', async () => {
+    globalThis.fetch = jest.fn(async () => ({ ok: true, json: async () => makePayload() }))
+
+    view.onRouteParamChange({ params: { docsPath: 'src/App/sub/y.ts' } })
+
+    expect(view.node?.id).toBe('src:app/sub/y.ts')
+    expect(view.docsPath).toBe('src/app/sub/y.ts')
+
+    await flush()
+
+    expect(globalThis.fetch).toHaveBeenCalledWith(expect.stringContaining('src/app/sub/y.ts.json'))
+  })
+
   test('all docs are linked: tree h2, card h3s + the streamed index nav', async () => {
     const $ = (sel) => view.shadowRoot.querySelector(sel)
     const $$ = (sel) => [...view.shadowRoot.querySelectorAll(sel)]
