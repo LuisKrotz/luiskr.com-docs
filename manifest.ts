@@ -270,12 +270,12 @@ export const fileIdRoot = (id: string): string =>
  * @returns True when the node is the public segment target.
  */
 const matchesPublicSegment = (node: DocsNode, seg: string): boolean =>
-  node.type === 'dir' ? node.name.toLowerCase() === seg : node.name === seg
+  node.type === 'dir' ? node.name.toLowerCase() === seg.toLowerCase() : node.name === seg
 
 /**
  * Resolves a docs sub-path ('docs/a/b.md' or bare 'a/b' against roots) to
- * the manifest node. Directory segments use the canonical lowercase public
- * route form while file names keep their publishable case.
+ * the manifest node. Directory segments match case-insensitively so source
+ * links keep their GitHub-valid casing, while file names stay case-sensitive.
  * @param docsPath Route param from /docs/<path>.
  * @returns The node, or null when the path doesn't resolve.
  */

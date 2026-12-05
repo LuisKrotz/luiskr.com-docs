@@ -70,12 +70,13 @@ describe('docs manifest resolution', () => {
     expect(nested?.id).toBe('src:app/sub/y.ts')
   })
 
-  test('canonical lowercase directory segments resolve mixed-case folders', () => {
+  test('directory segments resolve case-insensitively while file names stay exact', () => {
     const nested = resolveDocsPath('src/app/sub/y.ts')
 
     expect(nested?.type).toBe('file')
     expect(nested?.id).toBe('src:app/sub/y.ts')
-    expect(resolveDocsPath('src/App/sub/y.ts')).toBe(null)
+    expect(resolveDocsPath('src/App/sub/y.ts')?.id).toBe('src:app/sub/y.ts')
+    expect(resolveDocsPath('src/app/sub/Y.ts')).toBe(null)
   })
 
   test('unknown segments resolve to null', () => {
