@@ -548,5 +548,10 @@
     "input_label_visible": 4,
     "text_sensory_misuse": 11,
     "text_quoted_correctly": 1
+  },
+  "/cms/": {
+    "html_skipnav_exists": 1,
+    "style_color_misuse": 1,
+    "style_focus_visible": 1
   }
 }
