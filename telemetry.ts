@@ -11,9 +11,7 @@
  * so the admin can correlate attempts.
  *
  * `navigator.sendBeacon` carries the request when available (unload-safe
- * while a viewer navigates away), fetch+keepalive otherwise. Analytics
- * fans out to `gtag` only when a GA global exists — the site has no GA
- * chunk of its own.
+ * while a viewer navigates away), fetch+keepalive otherwise.
  */
 
 import { CDN_URLS } from '@core/tokens/media/urls.js'
@@ -77,15 +75,5 @@ export const trackCopyAttempt = (kind: CopyAttemptKind, path: string): void => {
     }
   } catch (err) {
     devWarn('docs copy telemetry error', err)
-  }
-
-  // Analytics fan-out — gtag exists only when a GA tag is injected; the
-  // RTDB record above is the durable channel.
-  const gtag: ((a: string, b: string, c: object) => void) | undefined = (
-    globalThis as { gtag?: (a: string, b: string, c: object) => void }
-  ).gtag
-
-  if (gtag) {
-    gtag('event', DOCS_STRINGS.EVENT_COPY_ATTEMPT, { kind, path })
   }
 }
