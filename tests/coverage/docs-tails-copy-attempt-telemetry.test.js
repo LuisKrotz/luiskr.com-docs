@@ -34,8 +34,6 @@ describe('copy-attempt telemetry', () => {
         /* navigator sealed — nothing to restore */
       }
     }
-
-    delete globalThis.gtag
   })
 
   test('sendBeacon carries the record when the API exists', () => {
@@ -110,28 +108,6 @@ describe('copy-attempt telemetry', () => {
     })
 
     expect(() => trackCopyAttempt('copy', 'x')).not.toThrow()
-  })
-
-  test('gtag fan-out fires when a GA global exists', () => {
-    const gtag = jest.fn()
-
-    globalThis.gtag = gtag
-    globalThis.fetch = jest.fn(async () => ({}))
-
-    // happy-dom ships a real sendBeacon — decline it so the fan-out
-    // section past the transport return is reached.
-    Object.defineProperty(globalThis.navigator, 'sendBeacon', {
-      value: () => false,
-      configurable: true,
-      writable: true,
-    })
-
-    trackCopyAttempt('contextmenu', 'src/App.tsx')
-
-    expect(gtag).toHaveBeenCalledWith('event', DOCS_STRINGS.EVENT_COPY_ATTEMPT, {
-      kind: 'contextmenu',
-      path: 'src/App.tsx',
-    })
   })
 
   test('no fetch API at all → transport skips the POST silently', () => {

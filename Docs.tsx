@@ -30,6 +30,8 @@ import store from '@core/store.js'
 import { componentText } from '@core/locale/ui-text.js'
 import { devWarn } from '@core/devlog.js'
 import { generateDocsSchema, setRobotsMeta, updateJsonLd } from '@core/utils/schema.js'
+import { fitSeoText, SEO_TITLE_MAX, toMetaDescription } from '@core/utils/string.js'
+import { setMetaDescription } from '@core/router/navigate.js'
 import { isPlainClick } from '@core/utils/dom.js'
 import { BASE_TITLE } from '@core/tokens/routes.js'
 import router from '@core/router/router.js'
@@ -54,6 +56,35 @@ import { renderMermaidBlocks, renderMermaidBlocksForPrint } from './mermaid.js'
 import { trackPrintJob } from '@core/utils/print/print.js'
 import { dismissDocsLoader, updateDocsLoader } from './loader.js'
 import docsStyles from './docs.scss?tiers'
+
+/**
+ * Document-title composition for a docs node — short file/folder names get
+ * the archive context instead of standing alone, and long source filenames
+ * cut inside the SERP budget before the brand suffix.
+ * @param pageName Manifest node display name.
+ * @returns Fitted document title.
+ */
+const docsTitleFor = (pageName: string): string => {
+  const context = `${DOCS_STRINGS.TITLE_CONTEXT} ${CHAR_STRINGS.PIPE_SEP} ${BASE_TITLE}`
+  const budget = SEO_TITLE_MAX - context.length - 3
+
+  return `${fitSeoText(pageName, budget)} ${CHAR_STRINGS.PIPE_SEP} ${context}`
+}
+
+/**
+ * Meta description for a docs node — names the exact node and its archive
+ * path so generated directory/file pages never inherit a one-word snippet.
+ * @param docsPath Manifest-relative route path.
+ * @param pageName Manifest node display name.
+ * @returns Plain-text description inside the SERP budget.
+ */
+const docsDescriptionFor = (docsPath: string, pageName: string): string => {
+  const location = docsPath ? ` at /${docsPath}` : CHAR_STRINGS.EMPTY
+
+  return toMetaDescription(
+    `${DOCS_STRINGS.META_DESCRIPTION_PREFIX} ${pageName}${location} ${DOCS_STRINGS.META_DESCRIPTION_SUFFIX}`
+  )
+}
 
 /**
  * The ViewDocs — docs portal route element.
@@ -676,19 +707,26 @@ export class ViewDocs extends BaseComponent {
    * @param docsPath Manifest-relative docs path.
    */
   private _applyPath(docsPath: string): void {
-    this.docsPath = docsPath
     this.node = resolveDocsPath(docsPath)
+
+    const publicPath = this.node?.path || docsPath
+
+    this.docsPath = publicPath
 
     setRobotsMeta(Boolean(docsPath && !this.node))
 
     const pageName = this.node?.name || DOCS_STRINGS.TITLE
 
-    document.title = `${BASE_TITLE} ${CHAR_STRINGS.PIPE_SEP} ${pageName}`
+    document.title = docsTitleFor(pageName)
 
-    updateJsonLd(generateDocsSchema(docsPath, this.node))
+    const description = docsDescriptionFor(publicPath, pageName)
+
+    setMetaDescription(description)
+
+    updateJsonLd(generateDocsSchema(publicPath, this.node, description))
 
     // Auto-expand ancestor dirs so the tree lands open on the current path.
-    const segments = docsPath.split(CHAR_STRINGS.SLASH).filter(Boolean)
+    const segments = publicPath.split(CHAR_STRINGS.SLASH).filter(Boolean)
 
     segments.slice(0, -1).forEach((_seg, i) => {
       this._openDirs.add(segments.slice(0, i + 1).join(CHAR_STRINGS.SLASH))
@@ -696,7 +734,7 @@ export class ViewDocs extends BaseComponent {
 
     // Section rows are not path ancestors — a routed member ('src/x',
     // 'docs/sassdoc') still needs its group row open to stay visible.
-    const groupPath = docsGroupParent(docsPath)
+    const groupPath = docsGroupParent(publicPath)
 
     if (groupPath) this._openDirs.add(groupPath)
 
@@ -713,7 +751,7 @@ export class ViewDocs extends BaseComponent {
       )
 
       if (index) {
-        this.navigateDocs(`${docsPath}${CHAR_STRINGS.SLASH}${index.name}`)
+        this.navigateDocs(`${publicPath}${CHAR_STRINGS.SLASH}${index.name}`)
 
         return
       }
