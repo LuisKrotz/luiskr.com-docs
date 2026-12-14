@@ -16,7 +16,8 @@
     "input_label_visible": 4,
     "heading_content_exists": 3,
     "text_sensory_misuse": 20,
-    "text_block_heading": 4
+    "text_block_heading": 4,
+    "element_attribute_deprecated": 1
   },
   "/contact/": {
     "style_color_misuse": 1,
